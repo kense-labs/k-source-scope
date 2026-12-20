@@ -1,6 +1,6 @@
 # k-source-scope
 
-K0911 · 作用域分析 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0911 · 作用域分析 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 词法作用域栈解析器，由内向外逐层查找标识符绑定，内层同名变量正确遮蔽外层绑定并返回命中深度与符号 ID。
 
@@ -11,7 +11,7 @@ K0911 · 作用域分析 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import source_scope;`：
 
 ```sh
-k add kense-labs/k-source-scope --version "^0.1.0"
+k add kense-labs/k-source-scope --version "^0.1.1"
 k lock
 k audit
 ```
