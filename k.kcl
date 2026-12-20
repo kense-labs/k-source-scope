@@ -1,6 +1,6 @@
 package {
     name = "source_scope"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0911 K 作用域分析 (开发与运维 / 编程语言工具)"

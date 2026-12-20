@@ -15,5 +15,8 @@ fn main() {
     let miss = source_scope::lookup_name(st, "z");
     assert(!miss.ok && miss.rc == 2);
     assert(source_scope::scope_diagnostic(miss.rc) == "identifier_not_in_scope");
+    assert(source_scope::scope_diagnostic(99) == "unknown_error");
+    let e1 = source_scope::lookup_name(st, "");
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
