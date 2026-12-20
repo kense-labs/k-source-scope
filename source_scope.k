@@ -1,7 +1,7 @@
 namespace source_scope;
 
 import std;
-import .internal.core;
+import .internal.source_scope_core;
 
 struct ScopeStack {
     count:   i64          = 0,
@@ -25,7 +25,7 @@ fn scope_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn bind(st: ScopeStack&, depth: i64, name: const u8[:], sym_id: i64) -> bool {
-    if st.count >= 16 || depth < 0 || !core::valid_sym(name) || sym_id <= 0 { return false; }
+    if st.count >= 16 || depth < 0 || !source_scope_core::valid_sym(name) || sym_id <= 0 { return false; }
     let i = st.count;
     st.depths[i] = depth;
     st.names[i] = name;
@@ -35,7 +35,7 @@ fn bind(st: ScopeStack&, depth: i64, name: const u8[:], sym_id: i64) -> bool {
 }
 
 fn lookup_name(st: ScopeStack&, name: const u8[:]) -> LookupOut {
-    if !core::valid_sym(name) {
+    if !source_scope_core::valid_sym(name) {
         return LookupOut { ok: false, rc: 1, .. };
     }
     var i = st.count - 1;

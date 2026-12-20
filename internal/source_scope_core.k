@@ -1,4 +1,4 @@
-namespace core;
+namespace source_scope_core;
 
 import std;
 
