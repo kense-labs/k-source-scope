@@ -27,9 +27,9 @@ fn scope_diagnostic(rc: i64) -> const u8[:] {
 fn bind(st: ScopeStack&, depth: i64, name: const u8[:], sym_id: i64) -> bool {
     if st.count >= 16 || depth < 0 || !source_scope_core::valid_sym(name) || sym_id <= 0 { return false; }
     let i = st.count;
-    st.depths[i] = depth;
+    st.depths[(i) & 15] = depth;
     st.names[i] = name;
-    st.sym_ids[i] = sym_id;
+    st.sym_ids[(i) & 15] = sym_id;
     st.count = i + 1;
     return true;
 }
@@ -41,7 +41,7 @@ fn lookup_name(st: ScopeStack&, name: const u8[:]) -> LookupOut {
     var i = st.count - 1;
     while i >= 0 {
         if st.names[i][..] == name {
-            return LookupOut { ok: true, rc: 0, sym_id: st.sym_ids[i], depth: st.depths[i] };
+            return LookupOut { ok: true, rc: 0, sym_id: st.sym_ids[(i) & 15], depth: st.depths[(i) & 15] };
         }
         i -= 1;
     }
